@@ -3,7 +3,7 @@ module Csquery
     attr_reader :name, :value
 
     def initialize(value:, name: nil)
-      value = value[0] if value.is_a?(Array) and value[0].is_a?(Hash)
+      value = value[0] if value.is_a?(Array) && value[0].is_a?(Hash)
 
       if value.is_a?(Hash)
         @name = value.keys[0]
