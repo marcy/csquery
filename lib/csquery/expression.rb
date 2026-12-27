@@ -16,6 +16,8 @@ module Csquery
       kwargs.sort_by {|k, _| k }.each do |k, v|
         @fields << FieldValue.new(name: k, value: v)
       end
+
+      raise ArgumentError, "at least one field is required" if @fields.empty?
     end
 
     def query

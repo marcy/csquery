@@ -130,6 +130,14 @@ describe Csquery::Structured do
     end
   end
 
+  describe 'empty expressions' do
+    it 'raises instead of building an invalid query with no fields' do
+      expect { Csquery::Structured.and_ }.to raise_error(ArgumentError)
+      expect { Csquery::Structured.or_(boost: 2) }.to raise_error(ArgumentError)
+      expect { Csquery::Structured.term_ }.to raise_error(ArgumentError)
+    end
+  end
+
   describe '.format_options' do
     subject { Csquery::Structured.format_options(test: 'test') }
 
