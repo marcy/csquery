@@ -6,11 +6,7 @@ module Csquery
       @fields = []
 
       args.each do |arg|
-        if arg.is_a? FieldValue
-          @fields << arg
-        else
-          @fields << FieldValue.new(value: arg)
-        end
+        @fields << (arg.is_a?(FieldValue) ? arg : FieldValue.new(value: arg))
       end
 
       kwargs.sort_by {|k, _| k }.each do |k, v|
